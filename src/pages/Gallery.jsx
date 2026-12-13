@@ -18,19 +18,19 @@ import './Gallery.css';
 
 
 const photos = [
-  { src: Acquarium , width: 400, height: 400 },
-  { src: BirdArt , width: 150, height: 200 },
-  { src: IMG_4660 , width: 400, height: 400 },
-  { src: IMG_4662 , width: 150, height: 200 },
-  { src: IMG_4663 , width: 400, height: 400 },
-  { src: IMG_4675 , width: 150, height: 150 },
-  { src: IMG_4667 , width: 400, height: 400 },
-  { src: IMG_4669 , width: 150, height: 200 },
-  { src: IMG_4671 , width: 400, height: 400 },
-  { src: IMG_4673 , width: 150, height: 200 },
-  { src: IMG_4674 , width: 400, height: 400 },
+  { src: Acquarium, width: 1596, height: 1600, alt: 'Handcrafted artwork' },
+  { src: BirdArt, width: 1257, height: 1600, alt: 'Handcrafted artwork' },
+  { src: IMG_4660, width: 1600, height: 1246, alt: 'Handcrafted artwork' },
+  { src: IMG_4662, width: 1600, height: 1200, alt: 'Handcrafted artwork' },
+  { src: IMG_4663, width: 1600, height: 1200, alt: 'Handcrafted artwork' },
+  { src: IMG_4675, width: 1600, height: 1200, alt: 'Handcrafted artwork' },
+  { src: IMG_4667, width: 1200, height: 1600, alt: 'Handcrafted artwork' },
+  { src: IMG_4669, width: 1200, height: 1600, alt: 'Handcrafted artwork' },
+  { src: IMG_4671, width: 1200, height: 1600, alt: 'Handcrafted artwork' },
+  { src: IMG_4673, width: 1200, height: 1600, alt: 'Handcrafted artwork' },
+  { src: IMG_4674, width: 1200, height: 1600, alt: 'Handcrafted artwork' },
 
-  { src: IMG_4666 , width: 150, height: 200 },
+  { src: IMG_4666, width: 1200, height: 1600, alt: 'Handcrafted artwork' },
 ];
 
 export default function Gallery() {
@@ -56,8 +56,11 @@ export default function Gallery() {
           <div className="gallery-divider"></div>
         </div>
         <PhotoAlbum 
-          layout="masonry" 
-          photos={photos} 
+          layout="masonry"
+          photos={photos}
+          columns={(w) => (w < 576 ? 1 : w < 992 ? 2 : 3)}
+          spacing={(w) => (w < 576 ? 8 : 16)}
+          componentsProps={{ image: { loading: "lazy" } }}
           onClick={handleImageClick}
         />
       </div>

@@ -1,47 +1,37 @@
-.App {
-  text-align: center;
+:root {
+  --c-navy: #0f172a;
+  --c-navy-2: #1e293b;
+  --c-accent: #4f46e5;
+  --c-accent-2: #6366f1;
+  --c-muted: #64748b;
+  --c-bg: #efeae2;
+  --font-heading: Georgia, 'Times New Roman', Times, serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-body {
+html body {
   margin: 0;
-  padding: 0;
+  background: var(--c-bg);
+  font-family: var(--font-body);
+  color: #1e293b;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+h1, h2, h3, h4, h5, .card-title { font-family: var(--font-heading); }
+
+img { max-width: 100%; }
+
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--c-accent-2);
+  outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+/* Footer sits right under the content, and at the bottom on short pages */
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+#root > main { flex: 1 0 auto; }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}

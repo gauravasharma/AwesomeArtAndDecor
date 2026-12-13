@@ -14,13 +14,13 @@ export default function Contact() {
                             <Card.Title className="contact-title">Get In Touch</Card.Title>
                             <div className="contact-section">
                                 <p className="contact-text">
-                                    🎨 Ready to create something AWESOME? Let's make your room super cool with amazing art! 
+                                    Ready to create something AWESOME? Let's make your room super cool with amazing art! 
                                     Send us a message at <strong>
                                         <a href="mailto:advikasharma2016@outlook.com?subject=I%20Want%20Awesome%20Art!" 
                                            target="_top" className="email-link">
                                             advikasharma2016@outlook.com
                                         </a>
-                                    </strong> and tell us what fun decorations you'd like for your space! ✨
+                                    </strong> and tell us what fun decorations you'd like for your space!
                                 </p>
                             </div>
                             <div className="payment-section">

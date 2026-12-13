@@ -3,73 +3,71 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
+import Alert from 'react-bootstrap/Alert';
+import Spinner from 'react-bootstrap/Spinner';
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 import './Login.css';
 
+const GoogleG = () => (
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/>
+        <path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/>
+        <path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/>
+    </svg>
+);
+
 export default function Login() {
-    const [user, setUser] = useState(null);
+    const { user, initializing, signInWithGoogle, signOut } = useAuth();
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
 
-    const signInWithGoogle = async () => {
+    const handleSignIn = async () => {
+        setError('');
         setLoading(true);
-        // Mock Google sign-in for demonstration
-        setTimeout(() => {
-            setUser({
-                displayName: 'Demo User',
-                email: 'demo@example.com',
-                photoURL: 'https://via.placeholder.com/80x80/667eea/ffffff?text=DU'
-            });
+        try {
+            await signInWithGoogle();
+        } catch (e) {
+            if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
+                setError(e.code === 'auth/popup-blocked'
+                    ? 'Your browser blocked the sign-in popup. Please allow popups for this site and try again.'
+                    : 'Sign-in failed. Please try again.');
+            }
+        } finally {
             setLoading(false);
-        }, 1500);
-    };
-
-    const signOut = () => {
-        setUser(null);
+        }
     };
 
     return (
         <Container className="login-container">
-            <Row className="justify-content-center">
-                <Col xs={12} md={10} lg={8}>
+            <Row className="justify-content-center w-100 mx-0">
+                <Col xs={12} sm={10} md={8} lg={5}>
                     <Card className="login-card">
                         <Card.Body>
-                            <Card.Title className="login-title">
-                                🎨 Welcome to Awesome Art & Decor
-                            </Card.Title>
-                            
-                            {!user ? (
+                            <Card.Title as="h1" className="login-title">Welcome to Awesome Art &amp; Decor</Card.Title>
+
+                            {initializing ? (
+                                <div className="text-center"><Spinner animation="border" size="sm" /></div>
+                            ) : !user ? (
                                 <div className="login-section">
-                                    <p className="login-text">
-                                        Sign in to access exclusive features and personalized content!
-                                    </p>
-                                    <Button 
-                                        variant="primary" 
-                                        className="google-signin-btn"
-                                        onClick={signInWithGoogle}
-                                        disabled={loading}
-                                    >
-                                        <i className="fab fa-google"></i>
-                                        {loading ? ' Signing in...' : ' Sign in with Google'}
+                                    <p className="login-text">Sign in to access exclusive features and personalised content.</p>
+                                    {error && <Alert variant="danger" className="py-2">{error}</Alert>}
+                                    <Button className="google-signin-btn" onClick={handleSignIn} disabled={loading}>
+                                        <GoogleG />
+                                        <span>{loading ? 'Signing in…' : 'Sign in with Google'}</span>
                                     </Button>
                                 </div>
                             ) : (
                                 <div className="user-section">
                                     <div className="user-info">
-                                        <img 
-                                            src={user.photoURL} 
-                                            alt="Profile" 
-                                            className="user-avatar"
-                                        />
-                                        <h5>Welcome, {user.displayName}!</h5>
+                                        {user.photoURL && (
+                                            <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="user-avatar" />
+                                        )}
+                                        <h2 className="h5">Welcome, {user.displayName || 'friend'}!</h2>
                                         <p className="user-email">{user.email}</p>
                                     </div>
-                                    <Button 
-                                        variant="outline-secondary" 
-                                        onClick={signOut}
-                                        className="signout-btn"
-                                    >
-                                        Sign Out
-                                    </Button>
+                                    <Button variant="outline-light" onClick={signOut} className="signout-btn">Sign out</Button>
                                 </div>
                             )}
                         </Card.Body>

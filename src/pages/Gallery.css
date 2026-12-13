@@ -118,3 +118,8 @@
         padding: 0.25rem;
     }
 }
+@media (max-width: 767.98px) {
+    .gallery-container { padding: 2rem 0.75rem; margin-top: 0; }
+    .gallery-title { font-size: clamp(2rem, 9vw, 3rem); }
+    .gallery-header { margin-bottom: 2rem; }
+}
